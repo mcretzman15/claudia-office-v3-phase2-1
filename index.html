@@ -106,9 +106,9 @@
       color: #4a90d9;
     }
 
-    /* TextEvidence Building - RIGHT SIDE */
+    /* TextEvidence Building - RIGHT SIDE (use left for consistency) */
     #textevidence-building {
-      right: 260px;
+      left: calc(100% - 380px);
       top: 320px;
       color: #7cb342;
     }
@@ -742,28 +742,34 @@
       // Close any open panels
       closeAllPanels();
       
-      // Determine direction
-      const currentLeft = parseInt(claudia.style.left) || (containerWidth / 2);
+      // Get building element positions
       let targetLeft;
+      let targetBuildingEl;
       
       if (building === 'stormbreaker') {
-        // Left side building
-        targetLeft = 300; // Fixed position in front of Stormbreaker
+        // STORMBREAKER = LEFT SIDE (blue building)
+        targetBuildingEl = document.getElementById('stormbreaker-building');
+        // Position: left side of screen, in front of building
+        targetLeft = 320; // Fixed pixel position on left
         claudia.classList.remove('facing-right');
         claudia.classList.add('facing-left');
+        console.log('Walking to STORMBREAKER (left) at position:', targetLeft);
       } else {
-        // Right side building - calculate from right
-        targetLeft = containerWidth - 340; // In front of TextEvidence
+        // TEXTEVIDENCE = RIGHT SIDE (green building)
+        targetBuildingEl = document.getElementById('textevidence-building');
+        // Position: right side of screen, in front of building
+        targetLeft = containerWidth - 360; // Calculate from right edge
         claudia.classList.remove('facing-left');
         claudia.classList.add('facing-right');
+        console.log('Walking to TEXTEVIDENCE (right) at position:', targetLeft);
       }
       
       // Start walking animation
       claudia.classList.add('walking');
       
-      // Move Claudia
+      // Move Claudia to the target
       claudia.style.left = targetLeft + 'px';
-      claudia.style.top = '380px'; // Slightly higher when at building
+      claudia.style.top = '380px';
       
       // Update building highlights
       updateBuildingHighlights(building);
